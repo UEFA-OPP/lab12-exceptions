@@ -1,13 +1,17 @@
 public class Item {
+    private String name;
+    private int price;
 
-    // TODO: private талбаруудыг зарлана уу
-    // - name (String)
-    // - price (int)
+    public Item(String name, int price) {
+        this.name = name;
+        this.price = price;
+    }
 
-    // TODO: Constructor бичнэ үү
-    // public Item(String name, int price)
+    public String getName() {
+        return name;
+    }
 
-    // TODO: getName() → String
-
-    // TODO: getPrice() → int
+    public int getPrice() {
+        return price;
+    }
 }
