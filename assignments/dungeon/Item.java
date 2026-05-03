@@ -1,13 +1,22 @@
 public class Item {
 
-    // TODO: private талбаруудыг зарлана уу
-    // - name (String)
-    // - price (int)
+    // 1. Private талбарууд (Data Hiding)
+    private String name;
+    private int price;
 
-    // TODO: Constructor бичнэ үү
-    // public Item(String name, int price)
+    // 2. Constructor: Объектыг үүсгэх үед нэр болон үнийг оноож өгнө
+    public Item(String name, int price) {
+        this.name = name;
+        this.price = price;
+    }
 
-    // TODO: getName() → String
+    // 3. Getter: Барааны нэрийг буцаах
+    public String getName() {
+        return name;
+    }
 
-    // TODO: getPrice() → int
+    // 4. Getter: Барааны үнийг буцаах
+    public int getPrice() {
+        return price;
+    }
 }
