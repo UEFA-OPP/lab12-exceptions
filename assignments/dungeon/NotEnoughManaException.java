@@ -9,6 +9,15 @@
 //     }
 // }
 
-public class NotEnoughManaException {
-    // TODO
+public class NotEnoughManaException extends RuntimeException {
+
+    /**
+     * Алдааны мэдээллийг эцэг класс (RuntimeException) руу дамжуулах конструктор.
+     *
+     * @param message Алдааны дэлгэрэнгүй тайлбар
+     */
+    public NotEnoughManaException(String message) {
+        // super() ашиглан эцэг классын конструкторыг дуудна
+        super(message);
+    }
 }
