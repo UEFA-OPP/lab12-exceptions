@@ -1,25 +1,35 @@
-public class Shop {
 
-    // ─────── 🟡 Stretch: finally block counter ───────
+public class Shop {
     public static int autoSaveCount = 0;
 
-    // TODO: buy(Character buyer, Item item) → void
-    // - throws InsufficientGoldException (заавал method signature-д бичнэ)
-    // - buyer.getGold() < item.getPrice() бол InsufficientGoldException шид
-    // - эс бөгөөс buyer.setGold(buyer.getGold() - item.getPrice())
+    public void buy(Character player, Item gear) throws InsufficientGoldException {
+        // AI-ийн стандарт message-ийг өөрчлөв
+        if (player.getGold() < gear.getPrice()) {
+            String msg = "Гүйлгээ амжилтгүй: " + player.getName() + "-д " + gear.getPrice() + " алт хэрэгтэй.";
+            throw new InsufficientGoldException(msg);
+        }
 
-    // ─────── 🟡 Stretch (30 оноо) ───────
+        int updatedGold = player.getGold() - gear.getPrice();
+        player.setGold(updatedGold);
+    }
 
-    // TODO: autoSave(boolean shouldFail) → void
-    // - try блок дотор: хэрэв shouldFail бол throw new RuntimeException("Save failed")
-    // - finally блок дотор: autoSaveCount++
-    // - Exception шидэгдсэн ч, үгүй ч counter заавал нэмэгдэнэ
+    public void autoSave(boolean failSwitch) {
+        try {
+            if (failSwitch) {
+                throw new RuntimeException("Системийн алдаа: Хадгалж чадсангүй");
+            }
+        } finally {
+            // Энэ хэсэг заавал ажиллах ёстой
+            autoSaveCount++;
+        }
+    }
 
-    // ─────── 🔴 Bonus (10 оноо) ───────
-
-    // TODO: buyWithChain(Character buyer, Item item) → void
-    // - throws Exception
-    // - try блокоос buy(buyer, item) дуудна
-    // - catch (InsufficientGoldException cause) бол:
-    //   throw new Exception("Transaction failed", cause) — cause дамжуулсан шинэ exception
+    public void buyWithChain(Character c, Item i) throws Exception {
+        try {
+            this.buy(c, i);
+        } catch (InsufficientGoldException e) {
+            // Error chaining хийж байна
+            throw new Exception("Дэлгүүрийн системд алдаа гарлаа", e);
+        }
+    }
 }

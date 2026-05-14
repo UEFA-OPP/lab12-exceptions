@@ -1,14 +1,7 @@
-// TODO: NotEnoughManaException класс бичнэ үү
-// - RuntimeException классаас удамшина (unchecked exception)
-// - Constructor: NotEnoughManaException(String message)
-//   - super(message) дуудна
-//
-// public class NotEnoughManaException extends RuntimeException {
-//     public NotEnoughManaException(String message) {
-//         super(message);
-//     }
-// }
 
-public class NotEnoughManaException {
-    // TODO
+// Unchecked exception учраас RuntimeException-оос удамшина.
+public class NotEnoughManaException extends RuntimeException {
+    public NotEnoughManaException(String message) {
+        super(message);
+    }
 }
