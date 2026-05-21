@@ -1,3 +1,5 @@
+package assignments.dungeon;
+
 public class Character {
 
     private String name;
