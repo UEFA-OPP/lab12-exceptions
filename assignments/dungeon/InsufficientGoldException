@@ -1,0 +1,5 @@
+public class InsufficientGoldException.java extends Exception {
+    public InsufficientGoldException(String message) {
+        super(message);
+    }
+}
